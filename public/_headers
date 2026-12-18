@@ -18,3 +18,11 @@
 
 /fonts/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+# Logos used by email signatures (stable URLs; the wp-content path keeps
+# signatures made before the move from WordPress working).
+/email/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/wp-content/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
