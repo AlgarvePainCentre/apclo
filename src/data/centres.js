@@ -35,6 +35,7 @@ export const centres = [
     name: 'Algarve Heart Centre',
     image: '/assets/images/centres/heart-centre-consultation.webp',
     body: 'Cardiology assessment, cardiovascular risk screening and preventive heart care, coordinated with your wider plan.',
+    path: '/algarve-heart-centre',
     logo: '/assets/images/centres/heart.svg',
   },
   {
@@ -42,13 +43,23 @@ export const centres = [
     name: 'Algarve Knee & Hip Centre',
     image: '/assets/images/centres/knee-hip-centre.webp',
     body: 'Diagnosis and treatment of knee and hip conditions, from targeted injections and rehabilitation to surgery.',
+    path: '/algarve-knee-hip-centre',
     logo: '/assets/images/centres/knee-hip.svg',
+  },
+  {
+    // No icon yet: the brand icon for this centre is still to be designed.
+    slug: 'algarve-skin-centre',
+    name: 'Algarve Skin Centre',
+    image: '/assets/images/centres/skin-centre-consultation.webp',
+    body: 'Melanoma screening and digital skin monitoring with total body mapping and digital dermoscopy.',
+    path: '/algarve-skin-centre',
   },
   {
     slug: 'algarve-primary-care-centre',
     name: 'Algarve Primary Care Centre',
     image: '/assets/images/centres/primary-care.webp',
     body: 'Everyday medical care, health checks and fast referral into our specialist centres when you need it.',
+    path: '/algarve-primary-care-centre',
     logo: '/assets/images/centres/primary-care.svg',
   },
 ];

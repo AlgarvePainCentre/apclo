@@ -125,6 +125,26 @@ function Steps({ section }) {
   );
 }
 
+/* Text and a checklist beside a photo, on the same grid as the steps. */
+function Checklist({ section }) {
+  return (
+    <div className={`centre-journey${section.flip ? ' centre-journey--flip' : ''}`}>
+      <div>
+        <SectionHeader section={section} />
+        {section.body.map((paragraph) => (
+          <p key={paragraph} className="centre-text">
+            {paragraph}
+          </p>
+        ))}
+        <h3 className="centre-subtitle centre-list-title">{section.listTitle}</h3>
+        <BulletList items={section.points} />
+        {section.sources && <p className="centre-sources">{section.sources}</p>}
+      </div>
+      <img className="centre-photo" src={section.image.src} alt={section.image.alt} loading="lazy" decoding="async" />
+    </div>
+  );
+}
+
 /* White cards with a title and a short text; the whole card is a link when it has one. */
 function TileList({ items }) {
   // Pick the number of columns that fills the rows best.
@@ -177,6 +197,8 @@ function Team({ section }) {
             <h3 className="centre-subtitle">{member.name}</h3>
             {member.role && <p className="centre-kicker">{member.role}</p>}
             {member.body && <p className="centre-text">{member.body}</p>}
+            {member.points && <BulletList items={member.points} />}
+            {member.registration && <p className="centre-sources">{member.registration}</p>}
             {member.profile && (
               <Link to={member.profile} className="centre-link">
                 View full profile<span className="centre-visually-hidden"> of {member.name}</span>
@@ -194,6 +216,7 @@ const SECTION_TYPES = {
   lead: Lead,
   cards: Cards,
   steps: Steps,
+  checklist: Checklist,
   team: Team,
 };
 

@@ -22,6 +22,10 @@ const routeEntries = [
   { path: 'algarve-migraine-neurotherapy-centre', lazy: createLazyRouteModule(() => import('./pages/centres/MigraineCentre/page')), preloadPath: '/algarve-migraine-neurotherapy-centre' },
   { path: 'algarve-pain-centre', lazy: createLazyRouteModule(() => import('./pages/centres/PainCentre/page')), preloadPath: '/algarve-pain-centre' },
   { path: 'algarve-spine-centre', lazy: createLazyRouteModule(() => import('./pages/centres/SpineCentre/page')), preloadPath: '/algarve-spine-centre' },
+  { path: 'algarve-heart-centre', lazy: createLazyRouteModule(() => import('./pages/centres/HeartCentre/page')), preloadPath: '/algarve-heart-centre' },
+  { path: 'algarve-primary-care-centre', lazy: createLazyRouteModule(() => import('./pages/centres/PrimaryCareCentre/page')), preloadPath: '/algarve-primary-care-centre' },
+  { path: 'algarve-knee-hip-centre', lazy: createLazyRouteModule(() => import('./pages/centres/KneeHipCentre/page')), preloadPath: '/algarve-knee-hip-centre' },
+  { path: 'algarve-skin-centre', lazy: createLazyRouteModule(() => import('./pages/centres/SkinCentre/page')), preloadPath: '/algarve-skin-centre' },
 
   { path: 'specialities/pain-medicine/head-pain', lazy: createLazyRouteModule(() => import('./pages/specialities/PainMedicine/HeadPain/page')), preloadPath: '/specialities/pain-medicine/head-pain' },
   { path: 'specialities/pain-medicine/cervical-spine-pain', lazy: createLazyRouteModule(() => import('./pages/specialities/PainMedicine/CervicalSpinePain/page')), preloadPath: '/specialities/pain-medicine/cervical-spine-pain' },

@@ -7,11 +7,23 @@ import { centres } from '../../../data/centres';
 import { painCentre } from '../../../data/centrePages/pain';
 import { spineCentre } from '../../../data/centrePages/spine';
 import { migraineCentre } from '../../../data/centrePages/migraine';
+import { heartCentre } from '../../../data/centrePages/heart';
+import { primaryCareCentre } from '../../../data/centrePages/primaryCare';
+import { kneeHipCentre } from '../../../data/centrePages/kneeHip';
+import { skinCentre } from '../../../data/centrePages/skin';
 
-const pages = [painCentre, spineCentre, migraineCentre];
+const pages = [
+  painCentre,
+  spineCentre,
+  migraineCentre,
+  heartCentre,
+  kneeHipCentre,
+  skinCentre,
+  primaryCareCentre,
+];
 
-it('links the centre cards to exactly the pages that exist', () => {
-  expect(centres.flatMap(({ path }) => path ?? []).sort()).toEqual(pages.map(({ path }) => path).sort());
+it('has a page for every centre card', () => {
+  expect(centres.map(({ path }) => path).sort()).toEqual(pages.map(({ path }) => path).sort());
 });
 
 describe.each(pages)('$name page', (centre) => {
