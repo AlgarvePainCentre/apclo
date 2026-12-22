@@ -1,0 +1,125 @@
+/*
+ * The one FAQ style of the website, applied by the TreatmentFaq component.
+ * It repeats the final look of the treatment pages' FAQs. Everything is scoped
+ * to .site-faq so page styles, and the order they load in, cannot change it.
+ */
+.site-faq.cryo-faq-inner {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.site-faq .cryo-faq-header {
+  max-width: var(--container-narrow);
+  margin: 0 auto clamp(18px, 4vw, 32px);
+  padding: 0 1rem;
+  text-align: center;
+}
+
+.site-faq .cryo-faq-header .cryo-faq-title {
+  max-width: 16em;
+  margin: 0 auto 10px;
+  padding: 0;
+  border: 0;
+  font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-align: center;
+  text-decoration: none;
+  text-wrap: balance;
+  color: #003366;
+}
+
+.site-faq .cryo-faq-card {
+  max-width: var(--container-narrow);
+  margin: 0 auto;
+}
+
+.site-faq .cryo-faq-card .cryo-faq-item {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.site-faq .cryo-faq-card .cryo-faq-item + .cryo-faq-item {
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.site-faq .cryo-faq-card .cryo-faq-item:hover {
+  background: rgba(15, 23, 42, 0.03);
+}
+
+.site-faq .cryo-faq-item .cryo-faq-trigger {
+  padding: 20px 24px;
+  font: inherit;
+  color: inherit;
+}
+
+.site-faq .cryo-faq-item .cryo-faq-trigger:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: -3px;
+}
+
+.site-faq .cryo-faq-trigger .cryo-faq-icon {
+  font-size: 18px;
+  color: rgba(15, 23, 42, 0.82);
+}
+
+.site-faq .cryo-faq-item .cryo-faq-panel {
+  display: grid;
+  padding: 0 24px;
+  /* Links in a closed answer must not receive keyboard focus. */
+  visibility: hidden;
+}
+
+.site-faq .cryo-faq-item .cryo-faq-panel[data-open='true'] {
+  display: grid;
+  padding: 4px 24px 18px;
+  visibility: visible;
+}
+
+.site-faq .cryo-faq-panel .cryo-faq-answer {
+  max-width: none;
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: rgba(15, 23, 42, 0.74);
+}
+
+.site-faq .cryo-faq-answer a {
+  color: #0b5a8e;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .site-faq .cryo-faq-header {
+    margin-bottom: 24px;
+    text-align: left;
+  }
+
+  .site-faq .cryo-faq-header .cryo-faq-title {
+    margin: 0;
+    font-size: 2rem;
+    text-align: left;
+  }
+
+  .site-faq .cryo-faq-item .cryo-faq-trigger {
+    padding: 18px;
+  }
+
+  .site-faq .cryo-faq-item .cryo-faq-panel,
+  .site-faq .cryo-faq-item .cryo-faq-panel[data-open='true'] {
+    padding-inline: 18px;
+  }
+
+  .site-faq .cryo-faq-panel .cryo-faq-answer {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+}

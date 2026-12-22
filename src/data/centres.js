@@ -11,6 +11,7 @@ export const centres = [
     name: 'Algarve Pain Centre',
     image: '/assets/images/centres/pain-centre.webp',
     body: 'Evidence-based pain medicine with integrated rehabilitation and long-term care planning.',
+    path: '/algarve-pain-centre',
     logo: '/assets/images/centres/pain.svg',
   },
   {
@@ -18,6 +19,7 @@ export const centres = [
     name: 'Algarve Spine Centre',
     image: '/assets/images/Homepage/SpinePain.webp',
     body: 'Spine diagnostics, minimally invasive interventions, and surgical pathways coordinated by our team.',
+    path: '/algarve-spine-centre',
     logo: '/assets/images/centres/spine.svg',
   },
   {
@@ -31,7 +33,7 @@ export const centres = [
   {
     slug: 'algarve-heart-centre',
     name: 'Algarve Heart Centre',
-    image: '/assets/images/centres/heart-centre.webp',
+    image: '/assets/images/centres/heart-centre-consultation.webp',
     body: 'Cardiology assessment, cardiovascular risk screening and preventive heart care, coordinated with your wider plan.',
     logo: '/assets/images/centres/heart.svg',
   },

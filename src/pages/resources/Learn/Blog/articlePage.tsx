@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
 import SocialShare from '../../../../components/SocialShare';
+import { TreatmentFaq } from '../../../treatments/components/detail/TreatmentFaq';
 import '../../../../styles/layout/article-layout.css';
 import { blogArticles, getBlogArticleBySlug } from './articles';
 import { SITE_ORIGIN } from '../../../../utils/site';
@@ -453,13 +454,11 @@ const BlogArticlePage: React.FC = () => {
 
             {hasFaq ? (
               <section className="article-section" aria-label="Frequently asked questions">
-                <h2>FAQs</h2>
-                {article.faq?.map((item) => (
-                  <React.Fragment key={item.question}>
-                    <h3>{item.question}</h3>
-                    <p>{item.answer}</p>
-                  </React.Fragment>
-                ))}
+                <TreatmentFaq
+                  title="FAQ"
+                  titleId="article-faq-title"
+                  items={(article.faq ?? []).map((item, index) => ({ id: `q${index + 1}`, ...item }))}
+                />
               </section>
             ) : null}
 

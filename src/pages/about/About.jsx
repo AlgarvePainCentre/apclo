@@ -257,7 +257,7 @@ export default function About() {
               ))}
            </div>
 
-           <div className="home-centers" role="region" aria-labelledby="about-centers-title">
+           <div id="our-centres" className="home-centers" role="region" aria-labelledby="about-centers-title">
               <header className="home-centers-header">
                 <p className="home-centers-eyebrow">Our network</p>
                 <h3 id="about-centers-title" className="home-centers-title">Our Centers</h3>

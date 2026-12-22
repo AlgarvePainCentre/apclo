@@ -1,10 +1,14 @@
 import React from 'react';
 import { serializeJsonForHtmlScript } from '../../../../utils/security';
+import '../../../../styles/components/TreatmentFaqAccordion.css';
+import '../../../../styles/components/site-faq.css';
 
 export type TreatmentFaqItem = {
   id: string;
   question: string;
   answer: string;
+  /** Rich version of the answer (e.g. with links), shown instead of `answer`. */
+  content?: React.ReactNode;
 };
 
 type TreatmentFaqProps = {
@@ -19,6 +23,8 @@ type TreatmentFaqProps = {
    * another FAQPage is already present on the same page to avoid duplicates.
    */
   emitJsonLd?: boolean;
+  /** Called with the question's id when a visitor opens it. */
+  onOpen?: (id: string) => void;
 };
 
 export const TreatmentFaq: React.FC<TreatmentFaqProps> = ({
@@ -28,6 +34,7 @@ export const TreatmentFaq: React.FC<TreatmentFaqProps> = ({
   initialActiveId,
   className,
   emitJsonLd = true,
+  onOpen,
 }) => {
   const [activeId, setActiveId] = React.useState<string | null>(
     initialActiveId ?? (items[0]?.id ?? null),
@@ -51,7 +58,7 @@ export const TreatmentFaq: React.FC<TreatmentFaqProps> = ({
       : null;
 
   return (
-    <div className={['cryo-faq-inner', className].filter(Boolean).join(' ')} aria-labelledby={titleId}>
+    <div className={['cryo-faq-inner site-faq', className].filter(Boolean).join(' ')} aria-labelledby={titleId}>
       {faqJsonLd && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd }} />
       )}
@@ -75,7 +82,10 @@ export const TreatmentFaq: React.FC<TreatmentFaqProps> = ({
                 className="cryo-faq-trigger"
                 aria-expanded={isActive}
                 aria-controls={panelId}
-                onClick={() => setActiveId(isActive ? null : item.id)}
+                onClick={() => {
+                  setActiveId(isActive ? null : item.id);
+                  if (!isActive) onOpen?.(item.id);
+                }}
               >
                 <span className="cryo-faq-question">{item.question}</span>
                 <span className="cryo-faq-icon" aria-hidden="true">
@@ -90,7 +100,7 @@ export const TreatmentFaq: React.FC<TreatmentFaqProps> = ({
                 aria-labelledby={triggerId}
                 aria-hidden={!isActive}
               >
-                <p className="cryo-faq-answer">{item.answer}</p>
+                <p className="cryo-faq-answer">{item.content ?? item.answer}</p>
               </div>
             </div>
           );
