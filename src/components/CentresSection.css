@@ -1,0 +1,182 @@
+/* "Our Centers" cards, shared by the homepage and the About page. */
+.centres-header {
+  max-width: 780px;
+  margin: 0 auto clamp(24px, 3vw, 36px);
+  text-align: center;
+}
+
+.centres-eyebrow {
+  margin: 0 0 8px;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--color-blue);
+}
+
+.centres-header .centres-title {
+  margin: 0 0 12px;
+  font-size: clamp(26px, 3vw, 38px);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: #003366;
+}
+
+.centres-header .centres-subtitle {
+  margin: 0;
+  color: rgba(15, 23, 42, 0.72);
+  line-height: 1.7;
+  font-size: 1rem;
+}
+
+/* Flex wrap (not grid) so a partial final row centres itself. */
+.centres-grid {
+  --centres-per-row: 3;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--card-gap);
+}
+
+.centres-item {
+  flex: 0 0 calc((100% - (var(--centres-per-row) - 1) * var(--card-gap)) / var(--centres-per-row));
+  min-width: 0;
+  display: flex;
+}
+
+.centres-item .centres-card {
+  position: relative;
+  width: 100%;
+  min-height: 480px;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  color: #fff;
+  text-decoration: none;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.centres-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 44px rgba(15, 23, 42, 0.16);
+}
+
+.centres-card:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 4px;
+}
+
+.centres-card-image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+.centres-card-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(15, 23, 42, 0.82) 0%,
+    rgba(15, 23, 42, 0.35) 55%,
+    rgba(15, 23, 42, 0.1) 100%
+  );
+}
+
+/* The right padding keeps the text clear of the arrow. */
+.centres-card-body {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  padding: 18px 58px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* White at rest, brand colour on hover. */
+.centres-card-icon {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: 0.95;
+  margin-bottom: 2px;
+  transition: filter 300ms ease, opacity 300ms ease;
+}
+
+.centres-card:hover .centres-card-icon,
+.centres-card:focus-visible .centres-card-icon {
+  filter: none;
+  opacity: 1;
+}
+
+.centres-card .centres-card-title {
+  margin: 0;
+  font-size: clamp(20px, 2vw, 28px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.centres-card .centres-card-text {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.centres-card-arrow {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.08);
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.centres-card:hover .centres-card-arrow {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateX(2px);
+}
+
+@media (max-width: 900px) {
+  .centres-grid {
+    --centres-per-row: 2;
+  }
+}
+
+@media (max-width: 680px) {
+  .centres-grid {
+    --centres-per-row: 1;
+  }
+
+  .centres-item .centres-card {
+    min-height: 320px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .centres-item .centres-card,
+  .centres-card-icon,
+  .centres-card-arrow {
+    transition: none;
+  }
+
+  .centres-card:hover,
+  .centres-card:hover .centres-card-arrow {
+    transform: none;
+  }
+}

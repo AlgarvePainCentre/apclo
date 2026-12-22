@@ -4,6 +4,7 @@ import '../../styles/layout/site-sections.css';
 import { trackEvent } from '../../utils/analytics';
 import { centres } from '../../data/centres';
 import { serializeJsonForHtmlScript } from '../../utils/security';
+import CentresSection from '../../components/CentresSection';
 import { ArticleFeedSkeleton, ImageGridSkeleton } from '../../components/LoadingSkeletons';
 import { TreatmentFaq } from '../treatments/components/detail/TreatmentFaq';
 import { useHeroParallax } from '../../app/useHeroParallax';
@@ -610,45 +611,7 @@ export default function Home() {
                 </div>
               </Link>
             </div>
-            <div className="home-centers" role="region" aria-labelledby="home-centers-title">
-              <header className="home-centers-header">
-                <p className="home-centers-eyebrow">Our network</p>
-                <h3 id="home-centers-title" className="home-centers-title">Our Centers</h3>
-                <p className="home-centers-subtitle">
-                  Explore our specialist centres in the Algarve and contact our team for appointments and referrals.
-                </p>
-              </header>
-
-              <ul className="home-centers-grid" role="list" aria-label="Medical centres">
-                {centres.map((centre) => (
-                  <li className="home-centers-item" role="listitem" key={centre.slug}>
-                    {/* Reuses the "Main Pain Areas" card styling (.mainpain-card) so
-                        the centres match the rest of the homepage boxes. The whole
-                        card is one link; it keeps each centre's description. */}
-                    <Link
-                      to={centre.path || '/contact'}
-                      className="mainpain-card home-centre-card"
-                      aria-label={centre.path ? `Visit ${centre.name}` : `Contact ${centre.name}`}
-                      onClick={() => trackEvent('nav_click', { to: centre.path ? 'centre-page' : 'contact', location: 'home-centers', center: centre.slug })}
-                    >
-                      <div
-                        className="mainpain-card-image"
-                        style={{ backgroundImage: `url('${centre.image}')` }}
-                        aria-hidden="true"
-                      />
-                      <div className="mainpain-card-body">
-                        {centre.logo && (
-                          <img className="home-centre-card-icon" src={centre.logo} alt="" loading="lazy" decoding="async" />
-                        )}
-                        <h3 className="mainpain-card-title">{centre.name}</h3>
-                        <p className="home-centre-card-desc">{centre.body}</p>
-                        <span className="mainpain-card-cta-icon home-centre-card-arrow" aria-hidden="true">→</span>
-                      </div>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <CentresSection className="home-centers" location="home-centers" />
           </div>
         </section>
 

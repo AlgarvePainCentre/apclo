@@ -6,7 +6,7 @@ export const migraineCentre = {
   meta: {
     title: 'Algarve Migraine & Neurotherapy Centre | Algarve Pain Centre',
     description:
-      'Botulinum toxin and neuromodulation treatments for chronic migraine, movement disorders and facial pain at the Algarve Migraine & Neurotherapy Centre in Almancil, Algarve.',
+      'Botulinum toxin and neuromodulation for chronic migraine, movement disorders and facial pain, at our specialist centre in Almancil, Algarve.',
   },
   hero: {
     image: '/assets/images/medical/DSC04718.webp',

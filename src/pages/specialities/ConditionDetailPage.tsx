@@ -25,6 +25,18 @@ import {
   FOOT_ANKLE_MOST_COMMON_SYNDROMES,
 } from '../../data/specialities/conditionContent';
 
+import { centres } from '../../data/centres';
+
+// Centre that looks after each condition, linked from the overview.
+const CENTRE_BY_CONDITION: Record<string, string> = {
+  'knee-pain': 'algarve-knee-hip-centre',
+  'hip-and-groin-pain': 'algarve-knee-hip-centre',
+  'cervical-spine-pain': 'algarve-spine-centre',
+  'lumbar-spine-pain': 'algarve-spine-centre',
+  'head-pain': 'algarve-migraine-centre',
+  'facial-pain': 'algarve-migraine-centre',
+};
+
 // Re-exported for backwards compatibility with any importer of this module.
 export { SPECIALITIES_NAV_ITEMS, getSpecialitiesNavItemsWithHero } from '../../data/specialities/conditionContent';
 
@@ -191,6 +203,7 @@ const ConditionDetailPage: React.FC<ConditionDetailPageProps> = ({
     ];
     const pageContent = PAIN_MEDICINE_PAGE_CONTENT[slugBase];
     const heroImage = pageContent?.heroImage ?? defaultHeroImage;
+    const centre = centres.find(({ slug }) => slug === CENTRE_BY_CONDITION[slugBase]);
     const overviewParagraphs = pageContent?.overview ?? defaultOverview;
 
     return (
@@ -269,6 +282,12 @@ const ConditionDetailPage: React.FC<ConditionDetailPageProps> = ({
                     {paragraph}
                   </p>
                 ))}
+                {centre && (
+                  <p className="psx-body psx-centre-note">
+                    {title} is one of the areas covered by our{' '}
+                    <Link to={centre.path}>{centre.name}</Link>.
+                  </p>
+                )}
                 <Link to="/contact" className="psx-btn-primary" aria-label={`Contact us for ${areaLabel}`}>
                   <span>Contact us</span>
                 </Link>

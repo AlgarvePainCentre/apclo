@@ -1,7 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { doctorsData } from '../../data/doctorsData';
 import { teamCategories, activeTeam } from '../../data/team';
-import { centres } from '../../data/centres';
+import CentresSection from '../../components/CentresSection';
 import usePageMeta from '../../app/usePageMeta';
 import { serializeJsonForHtmlScript } from '../../utils/security';
 import '../../styles/layout/site-sections.css';
@@ -257,43 +257,7 @@ export default function About() {
               ))}
            </div>
 
-           <div id="our-centres" className="home-centers" role="region" aria-labelledby="about-centers-title">
-              <header className="home-centers-header">
-                <p className="home-centers-eyebrow">Our network</p>
-                <h3 id="about-centers-title" className="home-centers-title">Our Centers</h3>
-                <p className="home-centers-subtitle">
-                  Explore our specialist centres in the Algarve and contact our team for appointments and referrals.
-                </p>
-              </header>
-
-              <ul className="home-centers-grid" role="list" aria-label="Medical centres">
-                {centres.map((centre) => (
-                  <li className="home-centers-item" role="listitem" key={centre.slug}>
-                    <Link
-                      to={centre.path || '/contact'}
-                      className="home-centers-card"
-                      aria-label={centre.path ? `Visit ${centre.name}` : `Contact ${centre.name}`}
-                    >
-                      <img
-                        className="home-centers-card-bg"
-                        src={centre.image}
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <span className="home-centers-card-overlay" aria-hidden="true" />
-                      <div className="home-centers-card-content">
-                        <h4 className="home-centers-card-title">{centre.name}</h4>
-                        <p className="home-centers-card-body">{centre.body}</p>
-                        <span className="home-centers-card-cta" aria-hidden="true">
-                          {centre.path ? 'Visit centre →' : 'Contact centre →'}
-                        </span>
-                      </div>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-           </div>
+           <CentresSection id="our-centres" className="about-centres" location="about-centers" />
         </section>
       </main>
     </div>
