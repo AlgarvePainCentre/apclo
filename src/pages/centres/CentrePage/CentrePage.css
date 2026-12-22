@@ -1,0 +1,489 @@
+/* Shared layout of the specialist centre pages. */
+.centre-page {
+  --centre-navy: #003366;
+  --centre-text: #4b5563;
+  --centre-line: rgba(15, 23, 42, 0.1);
+  background: #f8fafc;
+  color: #111827;
+}
+
+.centre-inner {
+  /* Same column as the navbar: logo on the left, "Contact us" on the right. */
+  width: min(100% - 2 * var(--container-gutter), var(--container));
+  margin: 0 auto;
+}
+
+.centre-section {
+  padding-block: var(--section-space);
+}
+
+.centre-section--band {
+  background: #fff;
+}
+
+/* Hero */
+.centre-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: clamp(480px, 64vh, 620px);
+  background: rgb(0, 45, 92);
+  color: #fff;
+  padding-block: max(128px, calc(var(--navbar-offset, 88px) + 32px)) var(--section-space);
+}
+
+.centre-hero-image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Flat, soft blue over the photo: no gradients. */
+.centre-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(0, 51, 102, 0.62);
+}
+
+.centre-eyebrow {
+  margin: 0 0 var(--eyebrow-title-gap);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--color-blue);
+}
+
+.centre-hero .centre-eyebrow {
+  color: var(--color-midYellow);
+}
+
+.centre-page .centre-hero-title {
+  max-width: 720px;
+  margin: 0 0 var(--title-text-gap);
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: #fff;
+}
+
+.centre-hero-tagline {
+  margin: 0 0 28px;
+  max-width: 640px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.centre-page .centre-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 24px;
+  border: 1px solid var(--cta-bg-color);
+  border-radius: 999px;
+  background: var(--cta-bg-color);
+  color: #fff;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.centre-page .centre-cta:hover {
+  background: var(--cta-bg-hover);
+  border-color: var(--cta-bg-hover);
+}
+
+.centre-page a:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+/* Text */
+.centre-header {
+  margin-bottom: var(--header-content-gap);
+}
+
+.centre-header:last-child {
+  margin-bottom: 0;
+}
+
+.centre-page .centre-title {
+  margin: 0;
+  max-width: 22em;
+  font-size: clamp(24px, 2.4vw, 32px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--centre-navy);
+}
+
+.centre-intro {
+  margin: var(--title-text-gap) 0 0;
+  max-width: 760px;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--centre-text);
+}
+
+.centre-page .centre-subtitle {
+  margin: 0 0 12px;
+  font-size: 22px;
+  line-height: 1.25;
+  color: var(--centre-navy);
+}
+
+.centre-page .centre-row-title {
+  margin: 0 0 6px;
+  font-size: 18px;
+  line-height: 1.35;
+  color: var(--centre-navy);
+}
+
+.centre-text {
+  margin: 0 0 16px;
+  max-width: 72ch;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--centre-text);
+}
+
+.centre-text:last-child {
+  margin-bottom: 0;
+}
+
+.centre-kicker {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-blue);
+}
+
+.centre-note {
+  margin: 28px 0 0;
+  max-width: 72ch;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--centre-text);
+}
+
+.centre-sources {
+  margin: 16px 0 0;
+  max-width: 90ch;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #5b6472;
+}
+
+.centre-bullets {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.centre-bullets li {
+  position: relative;
+  padding: 7px 0 7px 20px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #1f2937;
+}
+
+.centre-bullets li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: calc(7px + 0.75em - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-darkRed);
+}
+
+.centre-page .centre-bullets .centre-link {
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.centre-page .centre-link {
+  display: inline-flex;
+  align-items: center;
+  color: #0b5a8e;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.centre-page .centre-link:hover {
+  color: var(--centre-navy);
+}
+
+/* Panels and cards */
+.centre-panel,
+.centre-card {
+  background: #fff;
+  border: 1px solid var(--centre-line);
+  border-radius: var(--card-radius);
+}
+
+.centre-panel {
+  padding: clamp(24px, 2.6vw, 36px);
+}
+
+.centre-section--band .centre-panel {
+  background: #f1f6fb;
+  border-color: transparent;
+}
+
+.centre-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--card-gap);
+}
+
+.centre-card {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.centre-card-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.centre-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(24px, 2.6vw, 36px);
+}
+
+.centre-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Photo and text side by side */
+.centre-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--card-radius);
+}
+
+.centre-cards .centre-link {
+  margin-top: 12px;
+}
+
+/* Steps */
+.centre-journey {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px clamp(32px, 6vw, 96px);
+  align-items: center;
+}
+
+.centre-steps {
+  --centre-marker: 48px;
+  list-style: none;
+  counter-reset: centre-step;
+  margin: 0;
+  padding: 0;
+}
+
+.centre-step {
+  position: relative;
+  counter-increment: centre-step;
+  min-height: var(--centre-marker);
+  padding: 0 0 32px calc(var(--centre-marker) + 28px);
+}
+
+.centre-step:last-child {
+  padding-bottom: 0;
+}
+
+.centre-step::before {
+  content: counter(centre-step) '.';
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: var(--centre-marker);
+  height: var(--centre-marker);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--cta-bg-color);
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* The line joins each circle to the next and stops at the last one. */
+.centre-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: calc(var(--centre-marker) / 2 - 1px);
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--cta-bg-color);
+}
+
+.centre-page .centre-step-title {
+  margin: 0 0 10px;
+  padding: 10px 0 10px;
+  font-size: 22px;
+  line-height: 1.25;
+  color: var(--centre-navy);
+  background: linear-gradient(var(--color-darkRed), var(--color-darkRed)) left bottom / 40px 2px no-repeat;
+}
+
+/* White cards, as on the Migraine Centre page */
+.centre-tiles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.centre-tiles li {
+  position: relative;
+  padding: 24px;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+}
+
+.centre-tiles--four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.centre-page .centre-tiles a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The link covers the whole card. */
+.centre-tiles a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+}
+
+.centre-tiles li:has(a:hover) {
+  border-color: #0b5a8e;
+}
+
+.centre-tiles li:has(a:hover) a {
+  text-decoration: underline;
+}
+
+.centre-tiles .centre-text {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Team */
+.centre-team {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--card-gap);
+}
+
+/* Contact */
+.centre-address {
+  margin: var(--title-text-gap) 0 24px;
+  font-style: normal;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--centre-text);
+}
+
+.centre-address p {
+  margin: 0 0 8px;
+}
+
+.centre-page .centre-address a {
+  color: #0b5a8e;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.centre-page .centre-address a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 1024px) {
+  .centre-tiles,
+  .centre-tiles--four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .centre-hero {
+    min-height: 460px;
+    padding-top: max(112px, calc(var(--navbar-offset, 88px) + 24px));
+  }
+
+  .centre-journey,
+  .centre-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .centre-page .centre-tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Tablet: the image goes beside the text, so it does not fill the screen. */
+@media (min-width: 601px) and (max-width: 768px) {
+  .centre-cards .centre-card {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+
+  .centre-cards .centre-card-image {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+}
+
+.centre-faq-sources {
+  max-width: 820px;
+  margin-inline: auto;
+}

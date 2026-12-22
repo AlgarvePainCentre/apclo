@@ -5,12 +5,40 @@ import { trackEvent } from '../../utils/analytics';
 import { centres } from '../../data/centres';
 import { serializeJsonForHtmlScript } from '../../utils/security';
 import { ArticleFeedSkeleton, ImageGridSkeleton } from '../../components/LoadingSkeletons';
+import { TreatmentFaq } from '../treatments/components/detail/TreatmentFaq';
 import { useHeroParallax } from '../../app/useHeroParallax';
 
 const TestimonialSection = lazy(() => import('./components/TestimonialSection'));
 const StoriesSection = lazy(() => import('./components/StoriesSection'));
 
 
+
+const homeFaqItems = [
+  {
+    id: 'conditions-treated',
+    question: 'What types of pain conditions do you treat?',
+    answer:
+      'We treat a wide range of conditions including spine pain, joint pain, nerve pain, headaches, sports injuries and post‑stroke symptoms. If you are unsure whether your condition fits, our team can review your situation and guide you to the right specialist.',
+  },
+  {
+    id: 'need-referral',
+    question: 'Do I need a referral to book an appointment?',
+    answer:
+      'A formal referral is not always required. Many patients contact Algarve Pain Centre directly, while others are referred by their family doctor or another specialist. If you already have scans or reports, bringing them to your visit helps us avoid repeating tests.',
+  },
+  {
+    id: 'international-patients',
+    question: 'Do you see international patients visiting the Algarve?',
+    answer:
+      'Yes. We regularly care for patients who live abroad or spend part of the year in Portugal. Our clinic team can help you coordinate appointments and treatment around your travel schedule, and we share information with your doctors at home when needed.',
+  },
+  {
+    id: 'first-consultation',
+    question: 'What should I expect from my first consultation?',
+    answer:
+      'Your first visit usually lasts long enough for a detailed discussion of your symptoms, examination and review of previous investigations. By the end we aim to give you a clear explanation of your condition, outline immediate steps and propose a longer‑term plan tailored to your goals.',
+  },
+];
 
 export default function Home() {
   const heroRef = useRef(null);
@@ -626,90 +654,12 @@ export default function Home() {
 
         <section className="home-section-faq">
           <div className="home-section-why-choose-inner">
-            <header className="home-section-why-choose-header">
-              <p className="home-section-why-choose-eyebrow">
-                Frequently asked questions
-              </p>
-              <h2 className="home-section-why-choose-title">
-                Answers to common questions about our pain clinic in the Algarve
-              </h2>
-              <p className="home-section-why-choose-subtitle">
-                Choosing a pain clinic is an important decision. These answers cover what we treat,
-                how appointments work and what to expect when you visit us in Almancil.
-              </p>
-            </header>
-            <div className="home-section-why-choose-layout">
-              <div className="home-section-why-choose-grid" role="list" aria-label="Frequently asked questions">
-                <details
-                  className="faq-item"
-                  role="listitem"
-                  onToggle={(e) => e.target.open && trackEvent('faq_open', { question: 'conditions-treated' })}
-                >
-                  <summary className="faq-summary">
-                    <h3 className="why-choose-card-title">What types of pain conditions do you treat?</h3>
-                  </summary>
-                  <div className="faq-content">
-                    <p className="why-choose-card-body">
-                      We treat a wide range of conditions including spine pain, joint pain, nerve
-                      pain, headaches, sports injuries and post‑stroke symptoms. If you are unsure
-                      whether your condition fits, our team can review your situation and guide you to
-                      the right specialist.
-                    </p>
-                  </div>
-                </details>
-                <details
-                  className="faq-item"
-                  role="listitem"
-                  onToggle={(e) => e.target.open && trackEvent('faq_open', { question: 'need-referral' })}
-                >
-                  <summary className="faq-summary">
-                    <h3 className="why-choose-card-title">Do I need a referral to book an appointment?</h3>
-                  </summary>
-                  <div className="faq-content">
-                    <p className="why-choose-card-body">
-                      A formal referral is not always required. Many patients contact Algarve Pain
-                      Centre directly, while others are referred by their family doctor or another
-                      specialist. If you already have scans or reports, bringing them to your visit
-                      helps us avoid repeating tests.
-                    </p>
-                  </div>
-                </details>
-                <details
-                  className="faq-item"
-                  role="listitem"
-                  onToggle={(e) => e.target.open && trackEvent('faq_open', { question: 'international-patients' })}
-                >
-                  <summary className="faq-summary">
-                    <h3 className="why-choose-card-title">Do you see international patients visiting the Algarve?</h3>
-                  </summary>
-                  <div className="faq-content">
-                    <p className="why-choose-card-body">
-                      Yes. We regularly care for patients who live abroad or spend part of the year in
-                      Portugal. Our clinic team can help you coordinate appointments and treatment
-                      around your travel schedule, and we share information with your doctors at home
-                      when needed.
-                    </p>
-                  </div>
-                </details>
-                <details
-                  className="faq-item"
-                  role="listitem"
-                  onToggle={(e) => e.target.open && trackEvent('faq_open', { question: 'first-consultation' })}
-                >
-                  <summary className="faq-summary">
-                    <h3 className="why-choose-card-title">What should I expect from my first consultation?</h3>
-                  </summary>
-                  <div className="faq-content">
-                    <p className="why-choose-card-body">
-                      Your first visit usually lasts long enough for a detailed discussion of your
-                      symptoms, examination and review of previous investigations. By the end we aim to
-                      give you a clear explanation of your condition, outline immediate steps and
-                      propose a longer‑term plan tailored to your goals.
-                    </p>
-                  </div>
-                </details>
-              </div>
-            </div>
+            <TreatmentFaq
+              title="Algarve Pain Centre FAQ"
+              titleId="home-faq-title"
+              items={homeFaqItems}
+              onOpen={(question) => trackEvent('faq_open', { question })}
+            />
           </div>
         </section>
 

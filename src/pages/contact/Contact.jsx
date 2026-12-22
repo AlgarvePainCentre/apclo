@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 // The contact page reuses the shared .psx-* layout classes, so it must load
 // their styles (max-width, gutters, cards). Without this the containers have
 // no width constraint or padding on a direct visit -> content sits flush to
@@ -9,10 +10,22 @@ import '../../styles/pages/contact-page.css';
 import ManagedEmbed from '../../components/ManagedEmbed';
 import { trackAdsConversion, trackEvent } from '../../utils/analytics';
 import { getLandingPage } from '../../utils/landingPage';
+import { centres } from '../../data/centres';
 
 export default function Contact() {
   const heroRef = useRef(null);
   const heroVideoRef = useRef(null);
+  const messageRef = useRef(null);
+
+  // Links from a centre page carry ?centre=<slug>. The message then starts with
+  // that centre's name, so the team can see which one the request is for.
+  const [searchParams] = useSearchParams();
+  const centreName = centres.find(({ slug }) => slug === searchParams.get('centre'))?.name;
+  useEffect(() => {
+    if (centreName && messageRef.current && !messageRef.current.value) {
+      messageRef.current.value = `Enquiry for ${centreName}\n\n`;
+    }
+  }, [centreName]);
   const mapUrl =
     'https://www.google.com/maps?q=Algarve+Pain+Centre+Av.+Jose+dos+Santos+Farias+2B+8135-167+Almancil+Algarve&z=16&output=embed';
 
@@ -332,6 +345,7 @@ export default function Contact() {
                     </label>
                     <textarea
                       id="contact-message"
+                      ref={messageRef}
                       name="message"
                       className="contact-textarea"
                       placeholder="Tell us more about your pain, symptoms or questions..."

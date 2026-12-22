@@ -24,6 +24,7 @@ const resourceLinks = [
 
 const companyLinks = [
   { label: 'About', path: '/about' },
+  { label: 'Our centres', path: '/about#our-centres' },
   { label: 'Careers', path: '/company/careers' },
   { label: 'Contacts', path: '/contact' },
   { label: 'Terms of Service', path: '/company/terms-of-service' },
