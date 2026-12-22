@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import usePageMeta from '../../../app/usePageMeta';
 import { SITE_ORIGIN } from '../../../utils/site';
@@ -41,6 +42,37 @@ function buildClinicJsonLd(centre) {
     medicalSpecialty: centre.specialties.map((name) => `https://schema.org/${name}`),
     availableService: centre.services?.map(({ type, name }) => ({ '@type': type, name })),
   });
+}
+
+function buildBreadcrumbJsonLd(centre) {
+  return serializeJsonForHtmlScript({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+      { '@type': 'ListItem', position: 2, name: centre.name, item: `${SITE_ORIGIN}${centre.path}` },
+    ],
+  });
+}
+
+/* Photo shown when the page is shared; the site-wide one returns on leaving. */
+function useShareImage(centre) {
+  useEffect(() => {
+    const image = `${SITE_ORIGIN}/assets/images/centres/share/${centre.slug}.jpg`;
+    const values = {
+      'og:image': image,
+      'og:image:alt': centre.name,
+      'twitter:image': image,
+      'twitter:image:alt': centre.name,
+    };
+    const restore = Object.entries(values).map(([property, content]) => {
+      const tag = document.head.querySelector(`meta[property="${property}"]`);
+      const previous = tag?.getAttribute('content');
+      tag?.setAttribute('content', content);
+      return () => tag?.setAttribute('content', previous);
+    });
+    return () => restore.forEach((undo) => undo());
+  }, [centre]);
 }
 
 function SectionHeader({ section }) {
@@ -222,6 +254,7 @@ const SECTION_TYPES = {
 
 export default function CentrePage({ centre }) {
   usePageMeta(centre.meta);
+  useShareImage(centre);
   const { hero, opening } = centre;
 
   return (
@@ -230,16 +263,23 @@ export default function CentrePage({ centre }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: buildClinicJsonLd(centre) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: buildBreadcrumbJsonLd(centre) }}
+      />
 
       <section className="centre-hero">
         {/* Decorative: the page title carries the meaning. */}
-        <img
-          className="centre-hero-image"
-          src={hero.image}
-          alt=""
-          style={{ objectPosition: hero.imagePosition }}
-          fetchPriority="high"
-        />
+        <picture>
+          <source media="(max-width: 480px)" srcSet={`/assets/images/centres/hero/${centre.slug}.webp`} />
+          <img
+            className="centre-hero-image"
+            src={hero.image}
+            alt=""
+            style={{ objectPosition: hero.imagePosition }}
+            fetchPriority="high"
+          />
+        </picture>
         <div className="centre-inner">
           <p className="centre-eyebrow">Specialist centre</p>
           <h1 className="centre-hero-title">{centre.name}</h1>

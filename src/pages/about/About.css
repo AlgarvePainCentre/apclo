@@ -510,171 +510,10 @@
     box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.22), 0 20px 40px -15px rgba(0, 51, 102, 0.15);
 }
 
-.about-page .home-centers {
+.about-page .about-centres {
     margin-top: var(--section-space);
     padding-top: clamp(24px, 3vw, 36px);
     border-top: 1px solid rgba(15, 23, 42, 0.08);
-}
-
-.about-page .home-centers-header {
-    max-width: 780px;
-    margin: 0 auto var(--header-content-gap);
-    text-align: center;
-}
-
-.about-page .home-centers-eyebrow {
-    margin: 0 0 8px;
-    font-size: 13px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    font-weight: 600;
-    color: var(--color-blue);
-}
-
-.about-page .home-centers-title {
-    margin: 0 0 var(--title-text-gap);
-    font-size: clamp(26px, 3vw, 38px);
-    line-height: 1.15;
-    letter-spacing: -0.03em;
-    color: #003366;
-}
-
-.about-page .home-centers-subtitle {
-    margin: 0;
-    color: rgba(15, 23, 42, 0.72);
-    line-height: 1.7;
-    font-size: 1rem;
-}
-
-.about-page .home-centers-grid {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: clamp(12px, 2vw, 18px);
-}
-
-.about-page .home-centers-item {
-    flex: 1 1 calc((100% - 2 * clamp(12px, 2vw, 18px)) / 3);
-    min-width: 0;
-    max-width: calc((100% - 2 * clamp(12px, 2vw, 18px)) / 3);
-    display: flex;
-}
-
-.about-page .home-centers-item > .home-centers-card {
-    width: 100%;
-}
-
-.about-page .home-centers-card {
-    position: relative;
-    display: block;
-    height: 100%;
-    min-height: 340px;
-    text-decoration: none;
-    color: #fff;
-    border-radius: 22px;
-    overflow: hidden;
-    box-shadow: 0 18px 44px rgba(15, 23, 42, 0.12);
-    transition: transform 220ms ease, box-shadow 260ms ease;
-}
-
-.about-page .home-centers-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 28px 64px rgba(15, 23, 42, 0.22);
-}
-
-.about-page .home-centers-card:focus-visible {
-    outline: 3px solid #93c5fd;
-    outline-offset: 3px;
-}
-
-.about-page .home-centers-card-bg {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transform: scale(1.02);
-    transition: transform 500ms ease;
-}
-
-.about-page .home-centers-card:hover .home-centers-card-bg {
-    transform: scale(1.06);
-}
-
-.about-page .home-centers-card-overlay {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: linear-gradient(
-        180deg,
-        rgba(8, 27, 51, 0.15) 0%,
-        rgba(8, 27, 51, 0.5) 55%,
-        rgba(8, 27, 51, 0.86) 100%
-    );
-}
-
-.about-page .home-centers-card-content {
-    position: absolute;
-    inset: auto 0 0 0;
-    z-index: 2;
-    padding: 22px 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.about-page .home-centers-card-title {
-    margin: 0;
-    font-size: 19px;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-    font-weight: 600;
-    color: #fff;
-    text-shadow: 0 1px 14px rgba(0, 0, 0, 0.35);
-}
-
-.about-page .home-centers-card-body {
-    margin: 0;
-    color: rgba(255, 255, 255, 0.88);
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-.about-page .home-centers-card-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: #fff;
-    font-weight: 700;
-}
-
-/* Description + CTA reveal on hover / keyboard focus, pushing the title up;
-   visible by default on touch devices (no hover). */
-@media (hover: hover) {
-    .about-page .home-centers-card-body,
-    .about-page .home-centers-card-cta {
-        max-height: 0;
-        opacity: 0;
-        overflow: hidden;
-        transition: max-height 320ms ease, opacity 240ms ease;
-    }
-
-    .about-page .home-centers-card:hover .home-centers-card-body,
-    .about-page .home-centers-card:focus-within .home-centers-card-body {
-        max-height: 120px;
-        opacity: 1;
-    }
-
-    .about-page .home-centers-card:hover .home-centers-card-cta,
-    .about-page .home-centers-card:focus-within .home-centers-card-cta {
-        max-height: 44px;
-        opacity: 1;
-    }
 }
 
 /* Mobile Video Styles */
@@ -737,11 +576,6 @@
         grid-template-columns: 1fr;
         gap: 10px;
     }
-
-    .about-page .home-centers-item {
-        flex-basis: calc((100% - clamp(12px, 2vw, 18px)) / 2);
-        max-width: calc((100% - clamp(12px, 2vw, 18px)) / 2);
-    }
 }
 
 @media (max-width: 640px) {
@@ -790,11 +624,6 @@
         text-align: left;
     }
 
-    .about-page .home-centers-item {
-        flex-basis: 100%;
-        max-width: 100%;
-    }
-
 
     .about-page .doctor-overlay-surface {
         --doctor-info-width: 100vw;
@@ -827,7 +656,7 @@
 .about-page .section-copy-surface,
 .about-page .team-section,
 .about-page .team-category,
-.about-page .home-centers,
+.about-page .about-centres,
 .about-page .page-main > .page-section {
   padding-left: 0 !important;
   padding-right: 0 !important;

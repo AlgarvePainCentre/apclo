@@ -913,6 +913,13 @@
   color: rgba(15, 23, 42, 0.78);
 }
 
+.psx-centre-note a {
+  color: #003366;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .psx-media {
   border-radius: var(--psx-radius-lg);
   overflow: hidden;

@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
@@ -38,6 +39,12 @@ describe.each(pages)('$name page', (centre) => {
       expect(screen.getByRole('heading', { level: 2, name: title })).toBeInTheDocument();
     });
     expect(centres.find(({ slug }) => slug === centre.slug)?.path).toBe(centre.path);
+  });
+
+  it('has its own share and mobile header photos, and a description Google shows in full', () => {
+    expect(existsSync(`public/assets/images/centres/share/${centre.slug}.jpg`)).toBe(true);
+    expect(existsSync(`public/assets/images/centres/hero/${centre.slug}.webp`)).toBe(true);
+    expect(centre.meta.description.length).toBeLessThanOrEqual(155);
   });
 
   it('names the centre in the contact message', () => {
